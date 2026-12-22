@@ -1,8 +1,8 @@
-# wiki-style
+# wikidoc
 
 One plain, wiki-like stylesheet shared by documentation sites. Change it here and every site that links to it changes too.
 
-**Every part, shown live: https://andimon.github.io/wiki-style/**
+**Every part, shown live: https://andimon.github.io/wikidoc/**
 
 ## Features
 
@@ -22,7 +22,7 @@ Link to the stylesheet and give the body the `wiki` class:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My project</title>
-  <link rel="stylesheet" href="https://andimon.github.io/wiki-style/wiki.css">
+  <link rel="stylesheet" href="https://andimon.github.io/wikidoc/wiki.css">
 </head>
 <body class="wiki">
 <div class="topbar"><a href="./" class="brand">My project</a><nav><a href="#usage">Usage</a></nav></div>
@@ -96,15 +96,15 @@ Up to 720px wide, the document fills the screen and the related articles move ab
 
 ## Documentation
 
-- [Live style guide](https://andimon.github.io/wiki-style/): every part on one page ([index.html](index.html)).
+- [Live style guide](https://andimon.github.io/wikidoc/): every part on one page ([index.html](index.html)).
 
 ## Development
 
 There is nothing to build or install:
 
 ```sh
-git clone https://github.com/andimon/wiki-style.git
-cd wiki-style
+git clone https://github.com/andimon/wikidoc.git
+cd wikidoc
 xdg-open index.html
 ```
 
