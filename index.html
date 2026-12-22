@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wiki-style - a style for documentation pages</title>
+  <meta name="description" content="A plain, wiki-like stylesheet for documentation pages, with every part shown.">
+  <link rel="stylesheet" href="wiki.css">
+</head>
+<body class="wiki">
+<div class="topbar"><a href="./" class="brand">wiki-style</a><nav><a href="#text">Text</a><a href="#code">Code</a><a href="#boxes">Boxes</a><a href="https://github.com/andimon/wiki-style">GitHub</a></nav></div>
+<main class="doc">
+<h1>wiki-style</h1>
+<p class="sub">Every part of the style, shown with the stylesheet itself</p>
+<div class="related"><strong>Related articles</strong><ul>
+  <li><a href="https://github.com/andimon/wiki-style#readme">README</a></li>
+  <li><a href="wiki.css">wiki.css</a></li>
+</ul></div>
+<p><strong>wiki-style</strong> is one stylesheet for documentation pages. This page uses every part of it, so look here after changing <code>wiki.css</code>. The markup of each part is in the README.</p>
+
+<div class="toc"><strong>Contents</strong><ol>
+  <li><a href="#text"><span class="num">1</span> Text</a><ol>
+    <li><a href="#lists"><span class="num">1.1</span> Lists</a></li></ol></li>
+  <li><a href="#code"><span class="num">2</span> Code</a></li>
+  <li><a href="#boxes"><span class="num">3</span> Boxes</a></li>
+  <li><a href="#tables"><span class="num">4</span> Tables</a></li>
+</ol></div>
+
+<h2 id="text"><span class="num">1</span> Text</h2>
+<p>A paragraph with a <a href="#text">link</a>, <strong>bold</strong>, <em>emphasis</em> and <code>inline code</code>.</p>
+<h3 id="lists"><span class="num">1.1</span> Lists</h3>
+<ul>
+  <li>A bulleted item</li>
+  <li>Another, with <code>code</code></li>
+</ul>
+<ol>
+  <li>A first step</li>
+  <li>A second step</li>
+</ol>
+
+<h2 id="code"><span class="num">2</span> Code</h2>
+<p>A command:</p>
+<pre><code>$ echo "hello"</code></pre>
+<p>A file, with its name above it:</p>
+<p class="file">config.json</p>
+<pre><code>{ "name": "sample" }</code></pre>
+
+<h2 id="boxes"><span class="num">3</span> Boxes</h2>
+<div class="box note"><strong>Note:</strong> something worth knowing, with <code>code</code>.</div>
+<div class="box tip"><strong>Tip:</strong> something that helps.</div>
+<div class="box warning"><strong>Warning:</strong> something that can go wrong.</div>
+
+<h2 id="tables"><span class="num">4</span> Tables</h2>
+<div class="scroll"><table class="wikitable">
+  <tr><th>Option</th><th>Default</th><th>Meaning</th></tr>
+  <tr><td><code>--output</code></td><td>none</td><td>Where to write the result</td></tr>
+  <tr><td><code>--format</code></td><td><code>text</code></td><td><code>text</code> or <code>json</code></td></tr>
+</table></div>
+</main>
+<footer class="foot">Released under the <a href="https://github.com/andimon/wiki-style/blob/main/LICENSE">MIT license</a>.</footer>
+</body>
+</html>
