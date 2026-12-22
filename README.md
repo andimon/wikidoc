@@ -4,6 +4,10 @@ One plain, wiki-like stylesheet shared by documentation sites. Change it here an
 
 **Every part, shown live: https://andimon.github.io/wikidoc/**
 
+| Desktop | Phone |
+| --- | --- |
+| <img src="screenshots/desktop.png" alt="The style guide on a desktop: top bar, contents, code, boxes and a table" width="560"> | <img src="screenshots/phone.png" alt="The same page on a phone, with the related articles above the text" width="220"> |
+
 ## Features
 
 - One CSS file: no build step, JavaScript, web fonts or dependencies.
@@ -41,7 +45,8 @@ Link to the stylesheet and give the body the `wiki` class:
 
 1. Edit [wiki.css](wiki.css). For a colour, font or the page width, change its variable at the top.
 2. Open `index.html` in a browser and check every part, also in a narrow window.
-3. Push to `main`. GitHub Pages publishes it, and every site picks it up without being rebuilt. Browsers may keep the old file for about 10 minutes.
+3. If the look changed, retake the screenshots with `screenshots/take.sh` (needs Firefox).
+4. Push to `main`. GitHub Pages publishes it, and every site picks it up without being rebuilt. Browsers may keep the old file for about 10 minutes.
 
 A push reaches every site at once, so do not rename or remove a class that a site still uses.
 
