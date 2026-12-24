@@ -5,34 +5,60 @@
    so a page can show other components inside .doc without restyling them. */
 
 :root {
-  /* colours */
-  --wiki-page: #f6f9fc;          /* behind the document */
-  --wiki-paper: #fff;            /* the document */
-  --wiki-text: #222;
-  --wiki-muted: #54595d;         /* subtitle, numbers, file names, footer */
-  --wiki-link: #07b;
-  --wiki-bar: #333;              /* top bar */
-  --wiki-bar-line: #08c;
+  color-scheme: light dark;
+
+  /* colours: text, muted text and links need a contrast of at least 4.5:1
+     on every background below (WCAG 2.2 AA), in light and in dark */
+  --wiki-page: #f7f1ea;          /* behind the document */
+  --wiki-paper: #fffdfa;         /* the document */
+  --wiki-text: #2b1d14;
+  --wiki-muted: #6b5344;         /* subtitle, numbers, file names, footer */
+  --wiki-link: #8a4b16;
+  --wiki-bar: #3e2a1e;           /* top bar, the same in light and dark */
+  --wiki-bar-line: #a9652b;
   --wiki-bar-text: #fff;
-  --wiki-bar-link: #9cf;
-  --wiki-paper-border: #ccc;
-  --wiki-border: #a2a9b1;        /* headings, contents, tables */
-  --wiki-panel: #f8f9fa;         /* contents and related articles */
-  --wiki-table-head: #eaecf0;
-  --wiki-code: #ebf1f5;
-  --wiki-code-border: #bcd;
-  --wiki-note: #eef4fb;
-  --wiki-note-border: #2a6dc0;
-  --wiki-tip: #eef8ee;
-  --wiki-tip-border: #3a3;
-  --wiki-warning: #fdf3ee;
-  --wiki-warning-border: #d54;
+  --wiki-bar-link: #f0c89a;
+  --wiki-paper-border: #d9c9b8;
+  --wiki-border: #b39c87;        /* headings, contents, tables */
+  --wiki-panel: #faf5ee;         /* contents and related articles */
+  --wiki-table-head: #eaddcf;
+  --wiki-code: #f3e8dc;
+  --wiki-code-border: #d8c3ae;
+  --wiki-note: #eef3f8;
+  --wiki-note-border: #2f6690;
+  --wiki-tip: #eef5e9;
+  --wiki-tip-border: #4a7a2c;
+  --wiki-warning: #fdeee6;
+  --wiki-warning-border: #c0432b;
 
   /* type and size */
   --wiki-sans: "DejaVu Sans", "Noto Sans", Arial, sans-serif;
   --wiki-serif: "DejaVu Serif", Georgia, serif;
   --wiki-mono: "DejaVu Sans Mono", monospace;
   --wiki-width: 62rem;
+}
+
+/* Follows the reader's system setting. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wiki-page: #17110d;
+    --wiki-paper: #211812;
+    --wiki-text: #f0e6dc;
+    --wiki-muted: #c4ab97;
+    --wiki-link: #e8a868;
+    --wiki-paper-border: #4a392c;
+    --wiki-border: #7a6350;
+    --wiki-panel: #2a1f18;
+    --wiki-table-head: #3d2e23;
+    --wiki-code: #33261d;
+    --wiki-code-border: #55412f;
+    --wiki-note: #1c2a36;
+    --wiki-note-border: #6aa3d0;
+    --wiki-tip: #202d1a;
+    --wiki-tip-border: #7fae5a;
+    --wiki-warning: #3d2019;
+    --wiki-warning-border: #e07a5c;
+  }
 }
 
 /* ------------------------------------------------------------ page */
@@ -45,6 +71,10 @@ body.wiki {
 }
 .wiki a { color: var(--wiki-link); text-decoration: none; }
 .wiki a:hover { text-decoration: underline; }
+/* Among other text, colour alone does not mark a link. */
+.doc > p a, .doc > ul a, .doc > ol a, .doc .box a, .wikitable a, .related a, .foot a {
+  text-decoration: underline;
+}
 
 .topbar {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;

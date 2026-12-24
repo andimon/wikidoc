@@ -12,6 +12,7 @@ One plain, wiki-like stylesheet shared by documentation sites. Change it here an
 
 - One CSS file: no build step, JavaScript, web fonts or dependencies.
 - Colours, fonts and page width are variables, set once at the top of [wiki.css](wiki.css).
+- A brown palette in light and dark, following the reader's system setting, with WCAG AA text contrast.
 - Top bar, contents, related articles, code, note boxes, tables and a phone layout.
 - Styles only the page's own parts, so component examples shown in a page keep their own look.
 
@@ -44,7 +45,7 @@ Link to the stylesheet and give the body the `wiki` class:
 ## Changing the style
 
 1. Edit [wiki.css](wiki.css). For a colour, font or the page width, change its variable at the top.
-2. Open `index.html` in a browser and check every part, also in a narrow window.
+2. Open `index.html` in a browser and check every part, in light and dark mode and in a narrow window.
 3. If the look changed, retake the screenshots with `screenshots/take.sh` (needs Firefox).
 4. Push to `main`. GitHub Pages publishes it, and every site picks it up without being rebuilt. Browsers may keep the old file for about 10 minutes.
 
@@ -52,21 +53,26 @@ A push reaches every site at once, so do not rename or remove a class that a sit
 
 ### Variables
 
-| Variable | Default | Used for |
+| Colour | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| `--wiki-page` | `#f7f1ea` | `#17110d` | Background behind the document |
+| `--wiki-paper`, `--wiki-paper-border` | `#fffdfa`, `#d9c9b8` | `#211812`, `#4a392c` | The document |
+| `--wiki-text`, `--wiki-muted` | `#2b1d14`, `#6b5344` | `#f0e6dc`, `#c4ab97` | Text; subtitle, numbers, file names and footer |
+| `--wiki-link` | `#8a4b16` | `#e8a868` | Links |
+| `--wiki-bar`, `--wiki-bar-line` | `#3e2a1e`, `#a9652b` | same | Top bar and the line under it |
+| `--wiki-bar-text`, `--wiki-bar-link` | `#fff`, `#f0c89a` | same | Name and links in the top bar |
+| `--wiki-border` | `#b39c87` | `#7a6350` | Lines under headings, panels and tables |
+| `--wiki-panel` | `#faf5ee` | `#2a1f18` | Contents and related articles |
+| `--wiki-table-head` | `#eaddcf` | `#3d2e23` | Table headings |
+| `--wiki-code`, `--wiki-code-border` | `#f3e8dc`, `#d8c3ae` | `#33261d`, `#55412f` | Code |
+| `--wiki-note`, `--wiki-note-border` | `#eef3f8`, `#2f6690` | `#1c2a36`, `#6aa3d0` | Note box |
+| `--wiki-tip`, `--wiki-tip-border` | `#eef5e9`, `#4a7a2c` | `#202d1a`, `#7fae5a` | Tip box |
+| `--wiki-warning`, `--wiki-warning-border` | `#fdeee6`, `#c0432b` | `#3d2019`, `#e07a5c` | Warning box |
+
+Keep text, muted text and links at a contrast of at least 4.5:1 on every background they appear on (WCAG 2.2 AA), in both modes.
+
+| Font or size | Default | Used for |
 | --- | --- | --- |
-| `--wiki-page` | `#f6f9fc` | Background behind the document |
-| `--wiki-paper`, `--wiki-paper-border` | `#fff`, `#ccc` | The document |
-| `--wiki-text`, `--wiki-muted` | `#222`, `#54595d` | Text; subtitle, numbers, file names and footer |
-| `--wiki-link` | `#07b` | Links |
-| `--wiki-bar`, `--wiki-bar-line` | `#333`, `#08c` | Top bar and the line under it |
-| `--wiki-bar-text`, `--wiki-bar-link` | `#fff`, `#9cf` | Name and links in the top bar |
-| `--wiki-border` | `#a2a9b1` | Lines under headings, panels and tables |
-| `--wiki-panel` | `#f8f9fa` | Contents and related articles |
-| `--wiki-table-head` | `#eaecf0` | Table headings |
-| `--wiki-code`, `--wiki-code-border` | `#ebf1f5`, `#bcd` | Code |
-| `--wiki-note`, `--wiki-note-border` | `#eef4fb`, `#2a6dc0` | Note box |
-| `--wiki-tip`, `--wiki-tip-border` | `#eef8ee`, `#3a3` | Tip box |
-| `--wiki-warning`, `--wiki-warning-border` | `#fdf3ee`, `#d54` | Warning box |
 | `--wiki-sans` | DejaVu Sans, Noto Sans, Arial | Text |
 | `--wiki-serif` | DejaVu Serif, Georgia | `h1` and `h2` |
 | `--wiki-mono` | DejaVu Sans Mono | Code |
@@ -76,6 +82,15 @@ To change one site only, set the variable in that site, after the link:
 
 ```html
 <style>:root { --wiki-bar-line: #3a3; }</style>
+```
+
+This applies in both light and dark mode. For a colour that differs between them, set both:
+
+```html
+<style>
+  :root { --wiki-link: #7a3e10; }
+  @media (prefers-color-scheme: dark) { :root { --wiki-link: #f0b980; } }
+</style>
 ```
 
 ### Parts
