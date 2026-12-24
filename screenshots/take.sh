@@ -6,6 +6,8 @@ set -eu
 cd "$(dirname "$0")/.."
 profile=$(mktemp -d "$HOME/wikidoc-firefox.XXXXXX")
 trap 'rm -rf "$profile"' EXIT
+# Always light (1), whatever the system setting is.
+echo 'user_pref("layout.css.prefers-color-scheme.content-override", 1);' > "$profile/user.js"
 
 take() {
   timeout 60 firefox --headless --no-remote --profile "$profile" --window-size="$2" \
